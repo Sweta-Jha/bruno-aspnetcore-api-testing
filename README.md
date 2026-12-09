@@ -17,9 +17,7 @@ The products are kept in memory to keep the demo focused on testing, so they res
 
 Tested with .NET SDK 10.0.200, Bruno 4.2, Bruno CLI 4.2.0 and Node.js 22.14.0.
 
-> **About `global.json`.** The repo's `global.json` sets the lowest .NET SDK it accepts: `10.0.100`, the first .NET 10 SDK, with `rollForward: latestMajor`. Any .NET 10 SDK or newer (.NET 11, 12 and so on) works, and `dotnet` uses the newest one installed. .NET 8 and 9 SDKs can't build the project, because it targets `net10.0`.
->
-> If `dotnet` stops with **"A compatible .NET SDK was not found"**, run `dotnet --list-sdks`. You have no .NET 10 or newer SDK, so install one (`winget install Microsoft.DotNet.SDK.10`).
+> **Which .NET SDK?** Any .NET 10 SDK or newer (.NET 11, 12 and so on) works, and `dotnet` uses the newest one installed. .NET 8 and 9 SDKs can't build the project, because it targets `net10.0`. If the build fails with "The current .NET SDK does not support targeting .NET 10.0", run `dotnet --list-sdks` and install the .NET 10 SDK (`winget install Microsoft.DotNet.SDK.10`).
 
 ## Set up the API key
 
