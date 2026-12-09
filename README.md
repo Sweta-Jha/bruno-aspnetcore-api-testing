@@ -11,11 +11,15 @@ The products are kept in memory to keep the demo focused on testing, so they res
 ## What you need
 
 - Windows 10 or 11
-- [.NET 10 SDK](https://dotnet.microsoft.com/download) (`winget install Microsoft.DotNet.SDK.10`)
+- [.NET 10 SDK](https://dotnet.microsoft.com/download) or later (`winget install Microsoft.DotNet.SDK.10`)
 - [Bruno](https://www.usebruno.com/downloads) (`winget install Bruno.Bruno`)
-- [Node.js](https://nodejs.org/) 22, only for the Bruno CLI (`winget install OpenJS.NodeJS.LTS`)
+- [Node.js](https://nodejs.org/) 22 or later, only for the Bruno CLI (`winget install OpenJS.NodeJS.LTS`)
 
 Tested with .NET SDK 10.0.200, Bruno 4.2, Bruno CLI 4.2.0 and Node.js 22.14.0.
+
+> **About `global.json`.** The repo's `global.json` sets the lowest .NET SDK it accepts: `10.0.100`, the first .NET 10 SDK, with `rollForward: latestMajor`. Any .NET 10 SDK or newer (.NET 11, 12 and so on) works, and `dotnet` uses the newest one installed. .NET 8 and 9 SDKs can't build the project, because it targets `net10.0`.
+>
+> If `dotnet` stops with **"A compatible .NET SDK was not found"**, run `dotnet --list-sdks`. You have no .NET 10 or newer SDK, so install one (`winget install Microsoft.DotNet.SDK.10`).
 
 ## Set up the API key
 
@@ -44,7 +48,7 @@ cd bruno-aspnetcore-api-testing
 dotnet run --project src\ProductCatalog.Api
 ```
 
-The API listens on `http://localhost:5080`.
+The API listens on `http://localhost:5080`. If it refuses to start with "ApiKey is not set", you are not running in the Development environment.
 
 ## Test it with Bruno
 
@@ -90,13 +94,13 @@ cd api-tests
 bru run --env Local --reporter-html results/report.html
 ```
 
-`bru run` exits with `0` when every check passes and `1` when any check fails, so it can fail a CI build. Open `results/report.html` in a browser to see each request, response and check.
+`bru run` exits with `0` when every check passes, with `1` when any check fails, and with another non-zero code if the run can't finish (for example, when the `results` folder is missing), so it can fail a CI build. Open `results/report.html` in a browser to see each request, response and check.
 
 ## CI
 
 `.github/workflows/api-tests.yml`:
 
-1. builds the API;
+1. installs the latest .NET 10 SDK and builds the API;
 2. creates a random API key for this run only, hides it in the logs and writes it to `api-tests/.env` in place of the demo key;
 3. starts the API with that key and waits until it answers;
 4. runs the collection, which reads the same key from `api-tests/.env`;
